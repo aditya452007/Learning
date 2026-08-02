@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-base: #F7F7F5;
+    --bg-surface: #FFFFFF;
+    --bg-dark: #151313;
+    --accent-orange: #FF5734;
+    --accent-purple: #BE94F5;
+    --accent-yellow: #FCCC42;
+    --text-muted: #5A5A5A;
+    --border-dark: #151313;
+
+    --font-heading: 'Kodchasan', sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'Kodchasan', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-base);
+    color: var(--bg-dark);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Utilities for Double-Bezel & Micro-Interactions */
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Soft tactile active press */
+.active-press {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+.active-press:active {
+  transform: scale(0.97);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F7F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #151313;
+  border-radius: 4px;
+}
