@@ -4,6 +4,14 @@
 
 Build this project incrementally using a spec-driven workflow. Context files define what to build, how to build it, and the current state of progress. Always implement against these specs — do not infer or invent behavior from scratch. Before writing code, load the relevant skill(s) and follow their instructions.
 
+## Reference Design (Read First)
+
+The approved visual direction is in **`Reference_design/`** (project root) — see `context/agenda.md` for the file map. Before ANY UI work:
+
+1. Open the relevant reference image (hero.png / courses.png / subjects.png / subjects1.png / font&color.png) with a vision-capable agent/tool
+2. Extract layout, colors, fonts, and spacing into `context/ui-context.md`
+3. Build to match the reference — never invent a divergent design
+
 ## SDLC Workflow
 
 Every feature follows this sequence in order:

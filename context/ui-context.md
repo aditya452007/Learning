@@ -2,66 +2,65 @@
 
 ## Theme
 
-[Describe the design theme — dark/light, aesthetic direction, visual style]
+## Theme
+
+Modern, playful yet highly structured educational platform aesthetic for B.Tech CSE students. Combines clean rounded surfaces (`rounded-2xl` / `rounded-3xl`), crisp dark outlines (`#151313`), vibrant warm accents (coral orange `#FF5734`, sun yellow `#FCCC42`, pastel lavender `#BE94F5`), and hand-drawn SVG doodle line art.
 
 ## Colors
 
-[Define color palette — use CSS custom properties for all values]
+All colors are extracted directly from `Reference_design/font&color.png` and `hero.png`:
 
-| Role | CSS Variable | Value |
-|------|-------------|-------|
-| Page background | `--bg-base` | [value] |
-| Surface | `--bg-surface` | [value] |
-| Primary text | `--text-primary` | [value] |
-| Muted text | `--text-muted` | [value] |
-| Accent primary | `--accent-primary` | [value] |
-| Border default | `--border-default` | [value] |
-| Error | `--state-error` | [value] |
-| Success | `--state-success` | [value] |
+| Role | CSS Variable | Value | Description |
+|------|-------------|-------|-------------|
+| Page background | `--bg-base` | `#F7F7F5` | Soft off-white / light cream canvas |
+| Card background | `--bg-surface` | `#FFFFFF` | Clean white surface |
+| Primary text & strokes | `--text-primary` | `#151313` | Deep Charcoal Black |
+| Muted text | `--text-muted` | `#5A5A5A` | Medium dark neutral gray |
+| Accent primary / CTA | `--accent-orange` | `#FF5734` | Coral Orange for primary CTA & highlights |
+| Accent secondary | `--accent-purple` | `#BE94F5` | Soft Pastel Lavender for subject badges & cards |
+| Accent tertiary | `--accent-yellow` | `#FCCC42` | Sun Yellow for ratings, badges & highlights |
+| Dark surface | `--bg-dark` | `#151313` | Dark charcoal for active tabs & featured cards |
 
 ## Typography
 
 | Role | Font | Variable | Weight scale |
 |------|------|----------|-------------|
-| Headings | [Font] | [CSS variable] | [weight range] |
-| Body | [Font] | [CSS variable] | [weight range] |
-| Code/mono | [Font] | [CSS variable] | [weight range] |
+| Display Headings | **Kodchasan** (Google Font) | `--font-heading` | 600, 700 (Bold, Geometric Rounded) |
+| Body & Navigation | **Kodchasan** / **Plus Jakarta Sans** | `--font-body` | 400, 500, 600 |
+| Code / Subject Codes | **JetBrains Mono** | `--font-mono` | 400, 600 |
 
+- Display headings: `font-family: 'Kodchasan', sans-serif; font-weight: 700;`
+- Title highlights: Highlight specific words (e.g. "course", "top subjects") with `--accent-orange` (`#FF5734`).
 - Body line length: 65–75ch max
-- Display headings: clamp() sizing
 - Use `text-wrap: balance` on h1–h3
 
-## Border Radius
+## Border Radius & Strokes
 
-| Context | Value |
-|---------|-------|
-| Inline / small UI | [value] |
-| Cards / panels | [value] |
-| Modals / overlays | [value] |
-| Buttons | [value] |
+| Context | Radius Value | Stroke / Border |
+|---------|--------------|-----------------|
+| Buttons / Pills | `9999px` (Full Pill) | 1.5px solid `#151313` or solid fill |
+| Cards & Modals | `24px` (`rounded-3xl`) | 1.5px to 2px solid `#151313` |
+| Image/Doodle Containers | `20px` (`rounded-2xl`) | None or 1.5px dark outline |
 
-## Component Library
+## Component Library & Doodle Selection
 
-**Reference DESIGN.md for the curated list.** Primary sources:
-- **Astryx (Meta)** — production-grade components, tokens, layouts: https://astryx.atmeta.com/docs/getting-started
-- **Animata / Cult UI / Skipper UI** — animated premium components
-- **HeroUI (shadcn)** — modern utility components (use sparingly)
-
-## Layout Patterns
-
-[Describe key layout patterns — page shell, navbar, hero, grids, footer]
+**Reference DESIGN.md for curated list:**
+- **Astryx (Meta)** — production-grade primitives, tokens, layouts
+- **Animata / Cult UI / Aceternity** — animated cards, tab switchers, floating pills
+- **Rough Notation / Rough.js** — hand-drawn SVG annotations (circles, underlines, boxes around text)
+- **Open Doodles / Blush / Storyset** — hand-drawn black stroke illustrations with solid fill accents
 
 ## Icons
 
-Use **lucide-react** as the primary icon library. Sizes: sm (16px), md (20px), lg (24px).
+Use **lucide-react** for UI icons (Download, Eye, PlayCircle, BookOpen, ChevronRight, Star, ExternalLink).
 
 ## Motion
 
-- Entry animations: Motion (Framer Motion) useInView with staggered children
-- Scroll progress: GSAP ScrollTrigger
-- Micro-interactions: CSS transitions on hover/active
-- Custom easing: [cubic-bezier values]
-- All motion respects `@media (prefers-reduced-motion: reduce)`
+- Entry animations: Motion (Framer Motion) with staggered children (`fade-up`, `scale-in`)
+- SVG Path Animations: **Rough Notation** & **GSAP DrawSVG** for hand-drawn line animations
+- Easing: `cubic-bezier(0.16, 1, 0.3, 1)` (spring-like fluid response)
+- Respect `@media (prefers-reduced-motion: reduce)`
+
 
 ## Design Token References
 

@@ -25,6 +25,33 @@ This document defines **how to execute tasks in this project** — the workflow,
 4. `context/code-standards.md` — Implementation rules and conventions
 5. `context/ai-workflow-rules.md` — Development workflow, scoping rules, delivery approach
 6. `context/progress-tracker.md` — Current phase, completed work, open questions, next steps
+7. `context/vision.md` — Image analysis protocol: HOW to read the `Reference_design/` screenshots (mandatory before any UI work)
+
+---
+
+## Roadmap / Agenda (Phase 0 → 1 → 2)
+
+### Phase 0 — Foundation (current, mostly done)
+- [x] Bootstrap skills (`python Skills.py -y`): GSAP, Hallmark, Taste, Emil Kowalski, Impeccable
+- [x] Install Spec Kit (`specify init .`) — unlocks `/speckit.*` commands
+- [x] Project scope documented in `context/project-overview.md`
+- [ ] Analyze `Reference_design/` images per `context/vision.md` and fill `context/ui-context.md`
+- [ ] First `/speckit.specify` baseline spec
+
+### Phase 1 — Frontend + SEO (primary focus)
+> Goal: get more students on the site, grow reach, rank correctly on Google.
+- [ ] Homepage from `Reference_design/hero.png`
+- [ ] Courses page from `Reference_design/courses.png`
+- [ ] Subjects pages from `Reference_design/subjects.png` + `subjects1.png`
+- [ ] YouTube video lectures integration (embeds)
+- [ ] Telegram buy-notes CTA (t.me/mahigoyal0610) throughout
+- [ ] SEO: metadata, Open Graph, structured data, sitemap.xml, robots.txt
+- [ ] Core Web Vitals pass (Lighthouse >90)
+
+### Phase 2 — Monetization & Growth (later)
+- [ ] Notes catalog / pricing presentation
+- [ ] Analytics + conversion tracking
+- [ ] Backend / payment flow (out of scope for now)
 
 ---
 
@@ -46,6 +73,29 @@ Present the spec + wireframe/visualization to the user for approval. **Do not wr
 
 ### Step 5: Implement
 Only after approval, proceed with implementation: Plan → Tasks → Build.
+
+---
+
+## Reference Design Protocol (Approved Visual Direction)
+
+The target design lives in **`Reference_design/`** (project root). These screenshots are the approved visual direction — the site MUST look like them.
+
+| File | Content |
+|------|---------|
+| `hero.png` | Homepage hero section reference |
+| `courses.png` | Courses listing reference |
+| `subjects.png` | Subjects page reference (view 1) |
+| `subjects1.png` | Subjects page reference (view 2) |
+| `font&color.png` | Typography + color palette reference |
+
+**Mandatory before ANY UI work:**
+
+1. Read `context/vision.md` — it defines exactly how to investigate the images (hierarchy, typography, colors, geometry, cards, buttons, radius, spacing, responsive behavior)
+2. Open the relevant reference image(s) with a vision-capable model/agent
+3. Extract findings into `context/ui-context.md` (exact hex colors, font stack, sizes, spacing, radius, layout structure)
+4. Build to match the reference — never invent a divergent design
+
+Note: an AI agent without image input MUST NOT guess the design — delegate the image analysis to a vision-capable model (e.g., a different model/agent) before implementation starts.
 
 ---
 
@@ -272,7 +322,7 @@ Read `DESIGN-PSYCHOLOGY.md` for deep design knowledge. Use these resources befor
 - **When the user describes UI vaguely, use namethatui.com** to translate to exact component names
 - **Never use `npx install --force` or `npm install --force`** — resolve dependency conflicts properly
 - **Never create flat `components/` folders** — always organize by feature
-- **After running Skills.py, MUST install specify:** `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@latest` then `specify init .` — this unlocks speckit.* SDLC commands
+- **After running Skills.py, MUST install specify:** `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@main` (note: the repo has NO `latest` tag — use `@main` or a version tag) then `specify init .` — this unlocks speckit.* SDLC commands
 - Load skills before writing code. Do not guess design decisions.
 - Update `progress-tracker.md` after every meaningful change.
 - If unsure about a design decision, ask the user.
