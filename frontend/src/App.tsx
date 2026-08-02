@@ -2,7 +2,9 @@ import { Agentation } from 'agentation';
 import { HeroSection } from '@/features/hero/HeroSection';
 import { CoursesSection } from '@/features/courses';
 import { SubjectsSection } from '@/features/subjects';
+import { LecturesSection } from '@/features/lectures';
 import { SEOHead } from '@/shared/seo/SEOHead';
+import { Footer } from '@/shared/components/Footer';
 
 export function App() {
   return (
@@ -11,6 +13,8 @@ export function App() {
       <HeroSection />
       <CoursesSection />
       <SubjectsSection />
+      <LecturesSection />
+      <Footer />
       {import.meta.env.DEV && <Agentation />}
     </div>
   );
