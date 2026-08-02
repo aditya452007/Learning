@@ -4,9 +4,10 @@ import { SubjectCard } from './SubjectCard';
 
 interface SubjectGridProps {
   subjects: SubjectItem[];
+  onPreviewNotes?: (subjectId: string) => void;
 }
 
-export function SubjectGrid({ subjects }: SubjectGridProps) {
+export function SubjectGrid({ subjects, onPreviewNotes }: SubjectGridProps) {
   if (subjects.length === 0) {
     return (
       <div className="w-full py-16 text-center bg-white rounded-3xl border-2 border-[#151313] p-8 shadow-[4px_4px_0px_#151313]">
@@ -33,7 +34,7 @@ export function SubjectGrid({ subjects }: SubjectGridProps) {
             }}
             className="h-full flex flex-col"
           >
-            <SubjectCard subject={subject} />
+            <SubjectCard subject={subject} onPreviewNotes={onPreviewNotes} />
           </motion.div>
         ))}
       </AnimatePresence>

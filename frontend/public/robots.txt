@@ -1,0 +1,7 @@
+# Allow all web crawlers
+User-agent: *
+Allow: /
+
+# Host & Sitemap location
+Host: https://rgpvnotes.in
+Sitemap: https://rgpvnotes.in/sitemap.xml

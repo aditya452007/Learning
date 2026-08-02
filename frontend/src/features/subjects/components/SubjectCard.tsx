@@ -1,12 +1,13 @@
-import { BookOpen, Star, Video, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { BookOpen, Star, Video, ExternalLink, CheckCircle2, Eye } from 'lucide-react';
 import type { SubjectItem } from '../types/subject';
 import { DoodlePlaceholder } from './DoodlePlaceholder';
 
 interface SubjectCardProps {
   subject: SubjectItem;
+  onPreviewNotes?: (subjectId: string) => void;
 }
 
-export function SubjectCard({ subject }: SubjectCardProps) {
+export function SubjectCard({ subject, onPreviewNotes }: SubjectCardProps) {
   return (
     <div className="group relative bg-[#FFFFFF] rounded-3xl border-2 border-[#151313] p-5 flex flex-col justify-between h-full transition-all duration-300 hover:-translate-y-1.5 shadow-[4px_4px_0px_#151313] hover:shadow-[6px_6px_0px_#151313]">
       {/* Top Section */}
@@ -35,10 +36,15 @@ export function SubjectCard({ subject }: SubjectCardProps) {
           </div>
 
           {/* FREE Unit 1 Overlay Pill */}
-          <div className="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#151313] text-white text-xs font-semibold shadow-md">
+          <button
+            type="button"
+            onClick={() => onPreviewNotes?.(subject.id)}
+            className="absolute bottom-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#151313] hover:bg-[#FF5734] text-white text-xs font-semibold shadow-md transition-colors duration-150 group/pill"
+          >
             <CheckCircle2 className="w-3.5 h-3.5 text-[#FCCC42]" />
             <span>{subject.freeUnitLabel}</span>
-          </div>
+            <Eye className="w-3.5 h-3.5 opacity-80 group-hover/pill:opacity-100" />
+          </button>
         </div>
 
         {/* Subject Code & Rating Meta */}
@@ -85,18 +91,23 @@ export function SubjectCard({ subject }: SubjectCardProps) {
       </div>
 
       {/* Bottom Action Footer */}
-      <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3 shrink-0 mt-auto">
-        <div className="flex flex-col">
-          <span className="text-[11px] font-medium text-[#5A5A5A] uppercase tracking-wider">Unit 1 Access</span>
-          <span className="text-xs font-bold text-[#151313]">100% Free Preview</span>
-        </div>
+      <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-2 shrink-0 mt-auto">
+        {/* Preview Notes Button */}
+        <button
+          type="button"
+          onClick={() => onPreviewNotes?.(subject.id)}
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F7F7F5] hover:bg-[#FCCC42]/40 text-[#151313] font-bold text-xs border border-[#151313] transition-colors duration-150"
+        >
+          <Eye className="w-3.5 h-3.5 text-[#FF5734]" />
+          <span>Preview Free</span>
+        </button>
 
         {/* Telegram Storefront CTA Pill */}
         <a
           href={subject.telegramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FF5734] hover:bg-[#E04828] text-white font-bold text-xs sm:text-sm border border-[#151313] shadow-[2px_2px_0px_#151313] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-150"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FF5734] hover:bg-[#E04828] text-white font-bold text-xs sm:text-sm border border-[#151313] shadow-[2px_2px_0px_#151313] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-150"
         >
           <span>Get Notes</span>
           <ExternalLink className="w-3.5 h-3.5" />

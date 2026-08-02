@@ -5,9 +5,11 @@ import type { SubjectCategory } from './types/subject';
 import { SubjectsHeader } from './components/SubjectsHeader';
 import { SubjectFilterTabs } from './components/SubjectFilterTabs';
 import { SubjectGrid } from './components/SubjectGrid';
+import { NotesPreviewModal } from '../notes';
 
 export function SubjectsSection() {
   const [activeTab, setActiveTab] = useState<SubjectCategory>('all');
+  const [selectedPreviewSubjectId, setSelectedPreviewSubjectId] = useState<string | null>(null);
 
   // Filter subjects based on activeTab
   const filteredSubjects = useMemo(() => {
@@ -26,6 +28,14 @@ export function SubjectsSection() {
     };
   }, []);
 
+  const handleOpenPreview = (subjectId: string) => {
+    setSelectedPreviewSubjectId(subjectId);
+  };
+
+  const handleClosePreview = () => {
+    setSelectedPreviewSubjectId(null);
+  };
+
   return (
     <section id="subjects" className="w-full bg-[#F7F7F5] py-16 md:py-24 px-4 sm:px-6 md:px-12 border-t border-[#151313]/10">
       <div className="max-w-7xl mx-auto">
@@ -36,7 +46,14 @@ export function SubjectsSection() {
         <SubjectFilterTabs activeTab={activeTab} onTabChange={setActiveTab} counts={counts} />
 
         {/* Subjects Grid */}
-        <SubjectGrid subjects={filteredSubjects} />
+        <SubjectGrid subjects={filteredSubjects} onPreviewNotes={handleOpenPreview} />
+
+        {/* Notes Preview Modal */}
+        <NotesPreviewModal
+          isOpen={selectedPreviewSubjectId !== null}
+          subjectId={selectedPreviewSubjectId}
+          onClose={handleClosePreview}
+        />
 
         {/* Bottom Direct Telegram Callout Banner */}
         <div className="mt-16 bg-[#FCCC42] rounded-3xl border-2 border-[#151313] p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[6px_6px_0px_#151313]">
