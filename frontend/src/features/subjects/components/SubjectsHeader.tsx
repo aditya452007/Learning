@@ -4,7 +4,7 @@ export function SubjectsHeader() {
       {/* Badge Pill */}
       <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FCCC42] border border-[#151313] text-[#151313] text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4 shadow-[2px_2px_0px_#151313]">
         <span className="w-2 h-2 rounded-full bg-[#FF5734] animate-pulse" />
-        RGPV CSE SUBJECTS
+        RGPV ALL CONTENT SUBJECTS
       </div>
 
       {/* Main Title */}
@@ -14,7 +14,7 @@ export function SubjectsHeader() {
 
       {/* Subtitle Description */}
       <p className="text-base sm:text-lg text-[#5A5A5A] max-w-2xl font-normal leading-relaxed">
-        Unit-wise handwritten notes, key PYQ solutions, and video lecture series tailored specifically for RGPV B.Tech Computer Science & Engineering students.
+        Unit-wise handwritten notes, key PYQ solutions, and video lecture series tailored specifically for RGPV B.Tech Computer Science & Engineering students on RGPV All Content.
       </p>
     </div>
   );

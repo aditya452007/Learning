@@ -5,9 +5,16 @@ import { TeacherTrustStack } from './components/TeacherTrustStack';
 import { HeroIllustration } from './components/HeroIllustration';
 import { BentoStatCards } from './components/BentoStatCards';
 
-export const HeroSection = () => {
+interface HeroSectionProps {
+  onOpenSearch?: () => void;
+}
+
+export const HeroSection = ({ onOpenSearch }: HeroSectionProps) => {
   return (
-    <div className="relative min-h-[100dvh] bg-[#F7F7F5] text-[#151313] flex flex-col justify-between overflow-x-hidden selection:bg-[#BE94F5] selection:text-[#151313]">
+    <div
+      id="hero"
+      className="relative min-h-[100dvh] bg-[#F7F7F5] text-[#151313] flex flex-col justify-between overflow-x-hidden selection:bg-[#BE94F5] selection:text-[#151313]"
+    >
       {/* Interactive Transparent SVG Background Paths */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         <svg
@@ -62,11 +69,11 @@ export const HeroSection = () => {
 
       {/* Top Navigation */}
       <div className="relative z-10">
-        <Navbar />
+        <Navbar onOpenSearch={onOpenSearch} />
       </div>
 
       {/* Hero Content Area */}
-      <main className="relative z-10 w-full max-w-[1340px] mx-auto px-4 sm:px-6 py-4 sm:py-6 flex-1 flex flex-col justify-center gap-6 lg:gap-8">
+      <main className="relative z-10 w-full max-w-[1340px] mx-auto px-4 sm:px-6 py-8 sm:py-12 flex-1 flex flex-col justify-center gap-6 lg:gap-8">
         {/* Hero Grid: Left Content (Headline + Stat Cards) vs Right Illustration */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* Left Column (Headline & Bento Stat Cards) */}

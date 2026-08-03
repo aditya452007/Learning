@@ -1,4 +1,4 @@
-import { Send, GraduationCap, Sparkles, Heart, ExternalLink, BookOpen, ShieldCheck } from 'lucide-react';
+import { Send, GraduationCap, Sparkles, Heart, ExternalLink, BookOpen, ShieldCheck, Code } from 'lucide-react';
 
 export function Footer() {
   const scrollToSection = (id: string) => {
@@ -9,7 +9,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#F7F7F5] py-12 px-4 sm:px-6 md:px-12 border-t border-[#151313]/10">
+    <footer className="w-full bg-[#F7F7F5] py-12 px-4 sm:px-6 md:px-12 border-t border-[#151313]/10 selection:bg-[#BE94F5] selection:text-[#151313]">
       <div className="max-w-7xl mx-auto">
         {/* Outer Container 1 (The Large Sun Yellow Container: #FCCC42) */}
         <div className="bg-[#FCCC42] rounded-[32px] sm:rounded-[40px] border-2 border-[#151313] p-4 sm:p-6 md:p-8 shadow-[8px_8px_0px_#151313] space-y-6">
@@ -25,7 +25,7 @@ export function Footer() {
                     <GraduationCap className="w-6 h-6" />
                   </div>
                   <span className="font-['Kodchasan'] font-bold text-2xl text-[#151313] tracking-tight">
-                    RGPV<span className="text-[#FF5734]">.</span>Notes
+                    RGPV All Content<span className="text-[#FF5734]">.</span>
                   </span>
                 </div>
 
@@ -33,17 +33,31 @@ export function Footer() {
                   100% toppers handwritten notes, solved unit-wise PYQs, video lectures, and syllabus guides for RGPV B.Tech Computer Science & Engineering (CSE) students.
                 </p>
 
-                {/* Telegram Badge */}
-                <a
-                  href="https://t.me/mahigoyal0610"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#151313] hover:bg-[#FF5734] text-white font-bold text-xs sm:text-sm border border-[#151313] shadow-[2px_2px_0px_#FF5734] hover:shadow-[2px_2px_0px_#151313] active:translate-y-0.5 transition-all duration-150"
-                >
-                  <Send className="w-4 h-4 text-[#FCCC42]" />
-                  <span>Buy Full Bundles (@mahigoyal0610)</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-                </a>
+                {/* Developer Credit & Telegram Badges */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="https://t.me/mahigoyal0610"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#151313] hover:bg-[#FF5734] text-white font-bold text-xs sm:text-sm border border-[#151313] shadow-[2px_2px_0px_#FF5734] hover:shadow-[2px_2px_0px_#151313] active:translate-y-0.5 transition-all duration-150"
+                  >
+                    <Send className="w-4 h-4 text-[#FCCC42]" />
+                    <span>Telegram (@mahigoyal0610)</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+                  </a>
+
+                  {/* Developed by Shodasha Badge */}
+                  <a
+                    href="https://shodasha.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#BE94F5] hover:bg-[#a674ee] text-[#151313] font-heading font-bold text-xs border-2 border-[#151313] shadow-[2px_2px_0px_#151313] active:translate-y-0.5 transition-all duration-150"
+                  >
+                    <Code className="w-3.5 h-3.5 text-[#151313]" />
+                    <span>Developed by Shodasha</span>
+                    <ExternalLink className="w-3 h-3 text-[#151313]" />
+                  </a>
+                </div>
               </div>
 
               {/* Col 3: Navigation Links */}
@@ -54,23 +68,23 @@ export function Footer() {
                 </h4>
                 <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-[#5A5A5A]">
                   <li>
-                    <button onClick={() => scrollToSection('hero')} className="hover:text-[#FF5734] transition-colors">
+                    <button onClick={() => scrollToSection('hero')} className="hover:text-[#FF5734] transition-colors cursor-pointer">
                       Home Overview
                     </button>
                   </li>
                   <li>
-                    <button onClick={() => scrollToSection('courses')} className="hover:text-[#FF5734] transition-colors">
+                    <button onClick={() => scrollToSection('courses')} className="hover:text-[#FF5734] transition-colors cursor-pointer">
                       Courses & Semesters
                     </button>
                   </li>
                   <li>
-                    <button onClick={() => scrollToSection('subjects')} className="hover:text-[#FF5734] transition-colors">
+                    <button onClick={() => scrollToSection('subjects')} className="hover:text-[#FF5734] transition-colors cursor-pointer">
                       Subjects Library
                     </button>
                   </li>
                   <li>
-                    <button onClick={() => scrollToSection('subjects')} className="hover:text-[#FF5734] transition-colors">
-                      Free Unit 1 Preview
+                    <button onClick={() => scrollToSection('lectures')} className="hover:text-[#FF5734] transition-colors cursor-pointer">
+                      Video Lectures
                     </button>
                   </li>
                 </ul>
@@ -84,22 +98,31 @@ export function Footer() {
                 </h4>
                 <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-[#5A5A5A]">
                   <li><a href="#subjects" className="hover:text-[#FF5734] transition-colors">1st Year (Sem 1 & 2)</a></li>
-                  <li><a href="#subjects" className="hover:text-[#FF5734] transition-colors">2nd Year (Sem 3 & 4 - Core CSE)</a></li>
-                  <li><a href="#subjects" className="hover:text-[#FF5734] transition-colors">3rd Year (Sem 5 & 6 - Advanced)</a></li>
-                  <li><a href="#subjects" className="hover:text-[#FF5734] transition-colors">4th Year (Sem 7 & 8 - Electives)</a></li>
+                  <li><a href="#subjects" className="hover:text-[#FF5734] transition-colors">2nd Year (Sem 3 & 4)</a></li>
+                  <li><a href="#subjects" className="hover:text-[#FF5734] transition-colors">3rd Year (Sem 5 & 6)</a></li>
+                  <li><a href="#subjects" className="hover:text-[#FF5734] transition-colors">4th Year (Sem 7 & 8)</a></li>
                 </ul>
               </div>
 
-              {/* Col 5: Terms & Privacy Legal Links */}
+              {/* Col 5: Terms & Developer Credits */}
               <div>
                 <h4 className="font-['Kodchasan'] font-bold text-base text-[#151313] mb-4 uppercase tracking-wider flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#FCCC42]" />
-                  Terms & Trust
+                  Developer & Terms
                 </h4>
                 <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-[#5A5A5A]">
+                  <li>
+                    <a
+                      href="https://shodasha.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#FF5734] hover:underline font-bold flex items-center gap-1"
+                    >
+                      <span>Developed by Shodasha ↗</span>
+                    </a>
+                  </li>
                   <li><span className="hover:text-[#FF5734] cursor-pointer transition-colors">Privacy Policy</span></li>
                   <li><span className="hover:text-[#FF5734] cursor-pointer transition-colors">Terms of Service</span></li>
-                  <li><span className="hover:text-[#FF5734] cursor-pointer transition-colors">RGPV Syllabus Disclaimer</span></li>
                   <li><span className="hover:text-[#FF5734] cursor-pointer transition-colors">Telegram Support</span></li>
                 </ul>
               </div>
@@ -108,12 +131,20 @@ export function Footer() {
             {/* Bottom Copyright Row inside White Container */}
             <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-[#5A5A5A]">
               <div className="flex items-center gap-1.5">
-                <span>© {new Date().getFullYear()} RGPV CSE Notes Hub. All rights reserved.</span>
+                <span>© {new Date().getFullYear()} RGPV All Content. All rights reserved.</span>
               </div>
-              <div className="flex items-center gap-1 text-[#151313]">
+              <div className="flex items-center gap-2 text-[#151313]">
                 <span>Crafted with</span>
                 <Heart className="w-3.5 h-3.5 fill-[#FF5734] text-[#FF5734]" />
-                <span>for RGPV CSE Toppers</span>
+                <span>by</span>
+                <a
+                  href="https://shodasha.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold underline text-[#FF5734] hover:text-[#151313] transition-colors"
+                >
+                  Shodasha
+                </a>
               </div>
             </div>
           </div>
@@ -132,13 +163,13 @@ export function Footer() {
 
               {/* RGPV Full University Name in Middle */}
               <h3 className="font-['Kodchasan'] font-bold text-xl sm:text-2xl md:text-3xl text-white tracking-wide uppercase drop-shadow-sm">
-                RAJIV GANDHI PROUDYOGIKI VISHWAVIDYALAYA (RGPV)
+                RGPV ALL CONTENT
               </h3>
 
               {/* Subtitle Pill */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#151313] text-[#FCCC42] text-xs font-bold border border-white/20 shadow-sm">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Official B.Tech Computer Science & Engineering Topper Resource Hub</span>
+                <span>Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) B.Tech CSE Notes & Lectures</span>
               </div>
             </div>
           </div>
